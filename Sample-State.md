@@ -32,7 +32,7 @@ Sample State
      },
      errors: {
         login: ["Incorrect username/password combination"],
-        chirpForm: ["Chirp body cannot be blank"],
+        postForm: ["Chirp body cannot be blank"],
      },
      session: {
         currentUser: {
