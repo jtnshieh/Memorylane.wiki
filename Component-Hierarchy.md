@@ -21,7 +21,7 @@
     * Route: /#/login and /#/signup
          * State: errors.login
 
-**Images**
+**Posts**
 * PostIndexContainer + PostIndex
    * Route: /#/dashboard
    * State: posts, users, comments
