@@ -1,52 +1,56 @@
-## `USERS`
+## `users`
 
 | column name | data type | details | 
 | :---         |     :---:      |  :--- |
 | id  |   integer   |  not null, primary key  |
 | full_name     |    string  |   not null   |
-| username     |    string  |   not null, indexed   |
+| username     |    string  |   not null, indexed, unique   |
+| user_blurb     |    string  |   not null   |
 | email   |   string |  not null, indexed, unique  |
 | password_digest     |   string   |  not null    |
 | session_token   |  string  | not null, indexed, unique    |
-| profile_pic_name     |   string   |  not null    |
+| profile_pic_url     |   string   |  not null    |
 | created_at    |   datetime     |    not null   |
 | updated_at    |    datetime    |     not null  |
 
-## `POSTS`
+## `posts`
 
 | column name | data type | details | 
 | :---         |     :---:      |  :--- |
 | id  |   integer   |  not null, primary key  |
 | caption     |    text  |   not null   |
-| author_id   |   integer |  not null  |
-| image_name     |   string   |  not null    |
+| author_id   |   integer |  not null, foreign key  |
+| image_url     |   string   |  not null    |
 | created_at    |   datetime     |    not null   |
 | updated_at    |    datetime    |     not null  |
 * author_id references users
 
-## `COMMENTS`
+## `comments`
 
 | column name | data type | details | 
 | :---         |     :---:      |  :--- |
 | id  |   integer   | not null, primary key   |
 | body     |   string   |   not null   |
 | author_id   |  integer  |   not null, indexed, foreign key |
+| post_id   |  integer  |   not null, indexed, foreign key |
 | created_at    |   datetime     |    not null   |
 | updated_at    |    datetime    |     not null  |
 * author_id references users
+* post_id references posts
 
-## `LIKES`
+## `likes`
 
 | column name | data type | details | 
 | :---         |     :---:      |  :--- |
 | id  |   integer   | not null, primary key   |
-| liker_id     |   integer   |   not null   |
-| post_id   |  integer  |   not null |
+| liker_id     |   integer   |   not null, unique, foreign key  |
+| post_id   |  integer  |   not null, unique, foreign key |
 | created_at    |   datetime     |    not null   |
 | updated_at    |    datetime    |     not null  |
 * liker_id references users
+* post_id references posts
 
-## `FOLLOWS`
+## `follows`
 
 | column name | data type | details | 
 | :---         |     :---:      |  :--- |
