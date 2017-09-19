@@ -4,6 +4,7 @@
 
 # **`users`**
   * `POST /api/users` - sign up
+  * `PATCH /api/users/:id` - edit user profile
 
 # **`posts`**
   * `GET /api/posts` - returns relevant posts (filtered by data/params)
@@ -12,7 +13,7 @@
   * `PATCH /api/posts/:id` - edit a post
   * `DELETE /api/posts/:id` - remove a post
 
-# **`Comments`**
+# **`comments`**
   * `GET /api/comments` - returns relevant comments (filtered by data/params)
   * `GET /api/comments/:id` - returns comment
   * `POST /api/comments` - creates a comment
@@ -20,9 +21,12 @@
   * `DELETE /api/comments/:id` - remove a comment
 
 # **`likes`**
-  * `POST /api/likes` - like a post
-  * `DELETE /api/likes` - unlike a post
+  * `POST /api/likes/` - like a post
+  * `DELETE /api/likes` - unlike a post (
 
+# **`session`**
+  * `POST /api/session` - login user
+  * `DELETE /api/session` - logout user
 ______
 
 # **Frontend Routes**
